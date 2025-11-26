@@ -7,8 +7,7 @@
 - .NET SDK 8.0+ (в проекте включена локальная установка в `dotnet8/`)
 - Emgu.CV пакеты подтягиваются автоматически через `dotnet restore`
 - **macOS ARM64**: автоматически используется `Emgu.CV.runtime.mini.macos`
-- **Linux**: автоматически используется `Emgu.CV.runtime.ubuntu` (без необходимости Docker)
-- Для Linux также доступен вариант через Docker (см. [DOCKER.md](DOCKER.md))
+- **Linux**: автоматически используется `Emgu.CV.runtime.ubuntu`
 
 ## Структура проекта
 
@@ -17,9 +16,6 @@ TestTaskOrlan/
 ├── Program.cs                 # Основной код приложения
 ├── TestTaskOrlan.csproj       # Файл проекта .NET
 ├── dotnet8/                   # Локальная установка .NET 8.0
-├── Dockerfile                 # Docker образ для Linux
-├── docker-run.sh              # Скрипт для запуска в Docker
-├── DOCKER.md                  # Инструкции по использованию Docker
 ├── data/
 │   ├── raw/                   # Входная директория с исходными изображениями
 │   └── processed/             # Выходная директория с обработанными изображениями
@@ -68,7 +64,7 @@ dotnet run -- --input "C:\data\raw" --output "C:\data\processed"
 
 #### Linux
 
-На Linux проект работает напрямую без Docker:
+На Linux проект работает напрямую:
 
 ```bash
 # Восстановление зависимостей
@@ -78,19 +74,7 @@ dotnet restore
 dotnet run -- --input "./data/raw" --output "./data/processed"
 ```
 
-> Обратите внимание на `--` перед параметрами приложения, если запускаете через `dotnet run`.
-
-### Запуск через Docker (опционально)
-
-Для запуска в Docker контейнере см. подробные инструкции в [DOCKER.md](DOCKER.md):
-
-```bash
-# Сборка образа
-docker build -t testtaskorlan:latest .
-
-# Запуск через скрипт
-./docker-run.sh ./data/raw ./data/processed
-```
+> Обратить внимание на `--` перед параметрами приложения, если запускать через `dotnet run`.
 
 ## Поведение
 
@@ -155,37 +139,12 @@ dotnet run -- --input "C:\data\raw" --output "C:\data\processed"
 dotnet run -- --input "C:\data\raw" --output "C:\data\processed"
 ```
 
-### Docker (опционально)
-
-```bash
-docker run --rm \
-  -v "$(pwd)/data/raw:/input:ro" \
-  -v "$(pwd)/data/processed:/output" \
-  testtaskorlan:latest \
-  --input "/input" \
-  --output "/output"
-```
-
 ## Используемые технологии
 
 - **.NET 8.0** - платформа выполнения
 - **Emgu.CV 4.12.0** - .NET обертка для OpenCV
 - **System.CommandLine** - обработка аргументов командной строки
 - **System.Text.Json** - сериализация результатов в JSON
-
-## Особенности
-
-- ✅ **Кроссплатформенность**: Работает на Windows, macOS и Linux без пересборки или правок кода
-- ✅ **Windows**: Полная поддержка через `Emgu.CV.runtime.windows`
-- ✅ **macOS ARM64 (M1/M2)**: Полная поддержка нативных библиотек
-- ✅ **WSL/Linux**: Работает в WSL и Linux без пересборки или правок кода
-- ✅ **Автоматический выбор runtime**: Пакеты выбираются автоматически в зависимости от платформы
-- ✅ **Параллельная обработка**: Корректное использование `Parallel.ForEach` с `Interlocked` и `lock` для синхронизации
-- ✅ **Управление ресурсами**: Полное освобождение памяти через `using` и `Dispose` в `finally` блоках
-- ✅ **Обработка исключений**: Детальная обработка битых файлов, ошибок доступа, I/O ошибок
-- ✅ **Структурированный код**: Разделение на логические методы с XML-документацией
-- ✅ **Автоматическое сохранение статистики**: JSON файл с детальной информацией, включая сообщения об ошибках
-- ✅ **Кроссплатформенность**: macOS, Linux (включая WSL), Windows
 
 ## Установка .NET SDK
 
