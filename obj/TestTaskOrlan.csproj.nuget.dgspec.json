@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/andreysorokin/Desktop/TestTaskOrlan/TestTaskOrlan.csproj": {}
+  },
+  "projects": {
+    "/Users/andreysorokin/Desktop/TestTaskOrlan/TestTaskOrlan.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/andreysorokin/Desktop/TestTaskOrlan/TestTaskOrlan.csproj",
+        "projectName": "TestTaskOrlan",
+        "projectPath": "/Users/andreysorokin/Desktop/TestTaskOrlan/TestTaskOrlan.csproj",
+        "packagesPath": "/Users/andreysorokin/.nuget/packages/",
+        "outputPath": "/Users/andreysorokin/Desktop/TestTaskOrlan/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/andreysorokin/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Emgu.CV": {
+              "target": "Package",
+              "version": "[4.12.0.5764, )"
+            },
+            "Emgu.CV.runtime.mini.macos": {
+              "target": "Package",
+              "version": "[4.12.0.5764, )"
+            },
+            "System.CommandLine": {
+              "target": "Package",
+              "version": "[2.0.0-beta4.22272.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/andreysorokin/Desktop/TestTaskOrlan/dotnet8/sdk/8.0.416/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

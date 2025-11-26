@@ -1,0 +1,6 @@
+/.dockerignore
+/DOCKER.md
+/Dockerfile
+/docker-run.sh
+/dotnet-install.sh
+/install-opencv.sh

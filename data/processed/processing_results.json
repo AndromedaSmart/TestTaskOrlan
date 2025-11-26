@@ -1,0 +1,14 @@
+{
+  "Timestamp": "2025-11-26 18:37:52",
+  "InputDirectory": "/Users/andreysorokin/Desktop/TestTaskOrlan/data/raw",
+  "OutputDirectory": "/Users/andreysorokin/Desktop/TestTaskOrlan/data/processed",
+  "TotalImages": 5,
+  "Processed": 5,
+  "Failures": 0,
+  "SuccessRate": 100,
+  "ElapsedTime": "00:00:00.072",
+  "ElapsedMilliseconds": 72.1692,
+  "AverageTimePerFrame": "00:00:00.014",
+  "AverageTimePerFrameMs": 14.4338,
+  "ErrorMessages": []
+}
